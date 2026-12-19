@@ -44,7 +44,8 @@ check_gene_df_type <- function(gene_df,
             ## turning into vector again later.
             index = seq(1,length(gene_df)), 
             input_gene = unlist(unname(gene_df)),
-            row.names = unlist(unname(gene_df)),
+            ## Row names must be unique
+            row.names = make.unique(as.character(unlist(unname(gene_df)))),
             check.names = FALSE,
             stringsAsFactors = FALSE
         )
