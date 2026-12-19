@@ -37,6 +37,8 @@ map_orthologs_babelgene <- function(genes,
         output_format = "scientific_name",
         verbose = verbose
     ) |> unname()
+    check_species_found(source_id, input_species, "babelgene")
+    check_species_found(target_id, output_species, "babelgene")
     check_species_babelgene(
         source_id = source_id,
         target_id = target_id
