@@ -46,6 +46,10 @@ common_species_names_dict <- function(species = NULL,
         "worms" = c("Caenorhabditis elegans",6239),
         "earthworm" = c("Eisenia andrei",168636),
         "earthworms" = c("Eisenia andrei",168636),
+        "arabidopsis" = c("Arabidopsis thaliana",3702),
+        ## Genus names commonly used for the model organism
+        "drosophila" = c("Drosophila melanogaster",7227),
+        "caenorhabditis" = c("Caenorhabditis elegans",6239),
         "rice" = c("Oryza sativa",4530),
         "yeast" = c("Saccharomyces cerevisiae",4932)
     )
