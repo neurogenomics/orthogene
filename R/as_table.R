@@ -103,7 +103,6 @@ as_table <- function(gene_input,
         gene_df2 <- add_columns(
             gene_df2 = gene_df2,
             input_dict = input_dict,
-            orth_dict = orth_dict,
             genes2 = genes2,
             gene_map = gene_map,
             standardise_genes = standardise_genes,

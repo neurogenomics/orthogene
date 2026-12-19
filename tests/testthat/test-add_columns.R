@@ -59,3 +59,23 @@ test_that("sorting rows works when gene_df has a single column", {
     testthat::expect_equal(unname(res$input_gene), res$gene)
     testthat::expect_equal(unname(res$ortholog_gene), toupper(res$gene))
 })
+
+test_that("keep_both_species returns every homolog of a gene", {
+
+    ## Zebrafish have two copies of ABCA1 in HomoloGene.
+    res <- convert_orthologs(
+        gene_df = data.frame(gene = c("ABCA1", "SOX9"), logFC = c(2, -1)),
+        gene_input = "gene",
+        gene_output = "columns",
+        input_species = "human",
+        output_species = "zebrafish",
+        method = "homologene",
+        non121_strategy = "keep_both_species",
+        verbose = FALSE
+    )
+    testthat::expect_setequal(res$ortholog_gene,
+                              c("abca1a", "abca1b", "sox9a"))
+    ## The other columns are repeated for each homolog
+    testthat::expect_equal(res$logFC[res$input_gene == "ABCA1"], c(2, 2))
+    testthat::expect_equal(res$logFC[res$input_gene == "SOX9"], -1)
+})
