@@ -58,8 +58,9 @@ report_orthologs_i <- function(target_species = "mouse",
         } 
         message("--")
         #### Map genes from target to references species ####
+        ## Only the gene column is needed in the report
         gene_df <- convert_orthologs(
-            gene_df = tar_genes,
+            gene_df = data.frame(Gene.Symbol = tar_genes$Gene.Symbol),
             gene_input = "Gene.Symbol",
             gene_output = "columns",
             agg_fun = NULL,
@@ -74,6 +75,7 @@ report_orthologs_i <- function(target_species = "mouse",
         )
         #### Add input/target species columns to be beginning #### 
         gene_df <- data.table::as.data.table(gene_df)
+        gene_df$Gene.Symbol <- NULL
         gene_df$input_species <- input_species
         gene_df$target_species <- species1
         gene_df$reference_species <- species2

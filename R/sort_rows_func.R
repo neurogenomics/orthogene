@@ -6,7 +6,7 @@ sort_rows_func <- function(gene_df,
         gene_df <- sort(gene_df)
     } else {
         messager("Sorting rownames alphanumerically.", v = verbose)
-        gene_df <- gene_df[sort(rownames(gene_df)), ]   
+        gene_df <- gene_df[sort(rownames(gene_df)), , drop = FALSE]
     } 
     return(gene_df)
 }

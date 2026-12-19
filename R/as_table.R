@@ -73,7 +73,11 @@ as_table <- function(gene_input,
             verbose = verbose
         )
         #### Sort rows ####
-        if (sort_rows) {
+        ## With gene_output="columns", genes are added by position below,
+        ## so rows must be sorted after that.
+        as_columns <- tolower(gene_output) %in%
+            gene_output_opts(columns_opts = TRUE)
+        if (sort_rows && !as_columns) {
             gene_df2 <- sort_rows_func(
                 gene_df = gene_df2,
                 verbose = verbose
@@ -105,6 +109,12 @@ as_table <- function(gene_input,
             standardise_genes = standardise_genes,
             verbose = verbose
         )
+        if (sort_rows) {
+            gene_df2 <- sort_rows_func(
+                gene_df = gene_df2,
+                verbose = verbose
+            )
+        }
     } 
     return(gene_df2)
 }
