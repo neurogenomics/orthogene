@@ -97,5 +97,10 @@ map_orthologs_babelgene <- function(genes,
             paste("\n -",c("'homologene'","'gprofiler2"),collapse = ""))
         stop(stp)
     }
+    #### Subset to queried genes ####
+    ## all_genes_babelgene() returns the whole species table. Filter here,
+    ## as the other backends do, so that non-1:1 checks downstream
+    ## only consider genes the user asked about.
+    gene_map <- gene_map[gene_map$input_gene %in% genes, ]
     return(gene_map)
 }
