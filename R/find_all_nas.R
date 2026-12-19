@@ -1,8 +1,8 @@
 find_all_nas <- function(v) {
-    (is.na(unname(v))) |
-        (is.nan(unname(v))) |
-        (as.character(unname(v)) == "NA_character_") |
-        (as.character(unname(v)) == "nan") |
-        (tolower(as.character(unname(v))) == "na") |
-        (tolower(as.character(unname(v))) == "n/a")
+    v <- unname(v)
+    ## Case matters: "na" and "nan" are fly genes
+    ## (narrow abdomen and nanchung).
+    ## babelgene returns "" for homologs without a gene symbol.
+    is.na(v) |
+        as.character(v) %in% c("", "NA", "N/A", "n/a", "NaN", "NA_character_")
 }
