@@ -23,3 +23,48 @@ test_that("map_species works", {
         )
     )
 })
+
+test_that("map_species prefers the named species over partial matches", {
+
+    ids <- map_species(
+        species = c("Bos taurus", "cow", "Sus scrofa", "pig",
+                    "Ovis aries", "sheep", "human", "mouse"),
+        method = "gprofiler",
+        output_format = "id",
+        verbose = FALSE
+    )
+    testthat::expect_equal(
+        unname(ids),
+        c("btaurus", "btaurus", "sscrofa", "sscrofa",
+          "oaries", "oarambouillet", "hsapiens", "mmusculus")
+    )
+})
+
+test_that("map_species prefers the main genome of a species", {
+
+    ## Several genomes share these names. g:Profiler has orthologs
+    ## in most species for the main one only.
+    ids <- map_species(
+        species = c("worm", "Caenorhabditis elegans", "6239",
+                    "Oryza sativa", "Magnaporthe oryzae", "arabidopsis"),
+        method = "gprofiler",
+        output_format = "id",
+        verbose = FALSE
+    )
+    testthat::expect_equal(
+        unname(ids),
+        c("celegans", "celegans", "celegans",
+          "osativa", "moryzae", "athaliana")
+    )
+})
+
+test_that("map_species maps a genus name to its model organism", {
+
+    ids <- map_species(
+        species = c("Drosophila", "Caenorhabditis"),
+        method = "gprofiler",
+        output_format = "id",
+        verbose = FALSE
+    )
+    testthat::expect_equal(unname(ids), c("dmelanogaster", "celegans"))
+})

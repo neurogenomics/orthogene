@@ -107,6 +107,9 @@ map_species <- function(species = NULL,
             )
         if (nrow(orgs_sub) > 0) {
             if (nrow(orgs_sub) > 1) {
+                orgs_sub <- sort_species_matches(orgs = orgs_sub,
+                                                 species = spec,
+                                                 search_cols = search_cols)
                 messager(nrow(orgs_sub),
                     "organisms identified from search.\nSelecting first:\n",
                     paste("  -", orgs_sub[[output_format]], collapse = "\n "),
