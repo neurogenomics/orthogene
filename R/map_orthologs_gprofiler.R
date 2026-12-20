@@ -52,6 +52,8 @@ map_orthologs_gprofiler <- function(genes,
         output_format = "id",
         verbose = verbose
     )
+    check_species_found(source_organism, input_species, "gprofiler")
+    check_species_found(target_organism, output_species, "gprofiler")
     if (source_organism == target_organism) return(NULL)
     
     extra_args <- list(...)

@@ -30,6 +30,8 @@ map_orthologs_homologene <- function(genes,
         output_format = "taxonomy_id",
         verbose = verbose
     )
+    check_species_found(source_id, input_species, "homologene")
+    check_species_found(target_id, output_species, "homologene")
     if(source_id==target_id) return(NULL)
     gene_map <- homologene::homologene(
         genes = genes,
