@@ -3,7 +3,7 @@
 <img src='https://github.com/neurogenomics/orthogene/raw/main/inst/hex/hex.png' title='Hex sticker for orthogene' height='300'><br>
 [![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fbioconductor.org%2Fpackages%2Frelease%2Fbioc%2Fhtml%2Forthogene.html&search=orthogene_%28%5B0-9.%5D%2B%29%5C.tar%5C.gz&replace=%241&label=release%20version&color=green)](https://bioconductor.org/packages/orthogene)
 [![](https://img.shields.io/badge/download-923/month-green.svg)](https://bioconductor.org/packages/stats/bioc/orthogene)
-[![](https://img.shields.io/badge/download-32873/total-green.svg)](https://bioconductor.org/packages/stats/bioc/orthogene)
+[![](https://img.shields.io/badge/download-32901/total-green.svg)](https://bioconductor.org/packages/stats/bioc/orthogene)
 [![download](http://www.bioconductor.org/shields/downloads/release/orthogene.svg)](https://bioconductor.org/packages/stats/bioc/orthogene)
 [![License:
 GPL-3](https://img.shields.io/badge/license-GPL--3-blue.svg)](https://cran.r-project.org/web/licenses/GPL-3)
@@ -16,8 +16,8 @@ status](https://github.com/neurogenomics/orthogene/workflows/rworkflows/badge.sv
 <br>
 <a href='https://app.codecov.io/gh/neurogenomics/orthogene/tree/main' target='_blank'><img src='https://codecov.io/gh/neurogenomics/orthogene/branch/main/graphs/icicle.svg' title='Codecov icicle graph' width='200' height='50' style='vertical-align: top;'></a>
 <br><b>Authors: <i>Brian Schilder</i></b>
-<h4>  
-README updated: <i>Dec-20-2026</i>  
+<h4>\
+README updated: <i>Dec-20-2026</i>\
 </h4>
 
 # Intro
@@ -34,21 +34,21 @@ In brief, `orthogene` lets you easily:
 - [**`convert_orthologs`** between any two
   species.](https://neurogenomics.github.io/orthogene/articles/orthogene#convert-orthologs)
 - [**`map_species`** names onto standard taxonomic
-  ontologies.](https://neurogenomics.github.io/orthogene/articles/orthogene#map-species)  
+  ontologies.](https://neurogenomics.github.io/orthogene/articles/orthogene#map-species)\
 - [**`report_orthologs`** between any two
   species.](https://neurogenomics.github.io/orthogene/articles/orthogene#report-orthologs)
 - [**`map_genes`** onto standard
   ontologies](https://neurogenomics.github.io/orthogene/articles/orthogene#map-genes)
 - [**`aggregate_mapped_genes`** in a
-  matrix.](https://neurogenomics.github.io/orthogene/articles/orthogene#aggregate-mapped-genes)  
+  matrix.](https://neurogenomics.github.io/orthogene/articles/orthogene#aggregate-mapped-genes)\
 - [get **`all_genes`** from any
   species.](https://neurogenomics.github.io/orthogene/articles/orthogene#get-all-genes)
 - [**`infer_species`** from gene
-  names.](https://neurogenomics.github.io/orthogene/articles/infer_species.html)  
+  names.](https://neurogenomics.github.io/orthogene/articles/infer_species.html)\
 - [**`create_background`** gene lists based one, two, or more
-  species.](https://neurogenomics.github.io/orthogene/reference/create_background.html)  
+  species.](https://neurogenomics.github.io/orthogene/reference/create_background.html)\
 - [**`get_silhouettes`** of each species from
-  phylopic.](https://neurogenomics.github.io/orthogene/reference/get_silhouettes.html)  
+  phylopic.](https://neurogenomics.github.io/orthogene/reference/get_silhouettes.html)\
 - [**`prepare_tree`** with evolutionary divergence times across
   \>147,000
   species.](https://neurogenomics.github.io/orthogene/reference/prepare_tree.html)
@@ -364,11 +364,11 @@ utils::sessionInfo()
 
 ### [Neurogenomics Lab](https://www.neurogenomics.co.uk/)
 
-UK Dementia Research Institute  
-Department of Brain Sciences  
-Faculty of Medicine  
-Imperial College London  
-[GitHub](https://github.com/neurogenomics)  
+UK Dementia Research Institute\
+Department of Brain Sciences\
+Faculty of Medicine\
+Imperial College London\
+[GitHub](https://github.com/neurogenomics)\
 [DockerHub](https://hub.docker.com/orgs/neurogenomicslab)
 
 <br>
