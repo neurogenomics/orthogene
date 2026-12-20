@@ -1,7 +1,7 @@
 Package: orthogene
 Type: Package
 Title: Gene mapping made easy  
-Version: 1.19.3
+Version: 1.21.1
 Authors@R:
     c( 
      person(given = "Brian",
@@ -61,6 +61,7 @@ Suggests:
     rphylopic (>= 1.0.0),
     TreeTools,
     ggimage,
+    eulerr,
     OmaDB
 RoxygenNote: 7.3.3
 Encoding: UTF-8

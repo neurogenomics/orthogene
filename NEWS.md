@@ -1,3 +1,40 @@
+# orthogene 1.21.1
+
+## New features
+
+* `convert_orthologs(method="all")`: Query every backend, keep the
+    best-supported homolog for each gene, and attach the table of all
+    candidates as the attribute `"ortholog_consensus"`.
+* `map_orthologs_multi`: Query several backends and report which of them
+    support each homolog.
+* `report_conflicts`: List genes with more than one candidate homolog.
+* `plot_orthologs_upset`: Plot the overlap between backends.
+* `query_oma`: Retrieve homologs from the OMA database.
+* New vignette, `multi_method`.
+
+## Bug fixes that change results
+
+* `method="babelgene"` lost genes because of homologs that were never queried.
+    Only the queried genes are now returned (#51).
+* Homologs without a gene symbol were counted as homologs, and the fly genes
+    *na* and *nan* were treated as missing (#52).
+* `map_species` now prefers exact matches. With `method="gprofiler"`, "cow"
+    became a *Bos indicus* hybrid, "pig" a guinea pig and "sheep" a fish (#54).
+* `all_genes(method="gprofiler")` now includes chromosomes with non-numeric
+    names. It missed most genes of flies, worms and yeasts. Use `force=TRUE` to
+    replace files that were cached by earlier versions (#55).
+* `convert_orthologs(gene_output="columns")` now keeps the other columns of
+    `gene_df` (#56), and returns every homolog of a gene when `non121_strategy`
+    allows more than one (#57).
+
+## Other bug fixes
+
+* `convert_orthologs` no longer fails when none of the genes can be mapped, or
+    overwrites a `time` column supplied by the user (#53).
+* Clear error when a species isn't supported by the chosen method (#58).
+* `convert_orthologs` now handles repeated input genes (#59).
+* Updated the stored table of g:Profiler organisms (#60).
+
 # orthogene 1.19.3
 
 ## Test coverage

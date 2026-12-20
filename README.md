@@ -239,8 +239,6 @@ for the full vignette.
 
 ## [Hex sticker creation](https://github.com/neurogenomics/orthogene/blob/main/inst/hex/hexSticker.Rmd)
 
-## [Benchmarking methods](https://github.com/neurogenomics/orthogene/blob/main/inst/benchmark/benchmarks.Rmd)
-
 # Session Info
 
 <details>
