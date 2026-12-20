@@ -1,26 +1,23 @@
 `orthogene`: gene mapping made easy
 ================
 <img src='https://github.com/neurogenomics/orthogene/raw/main/inst/hex/hex.png' title='Hex sticker for orthogene' height='300'><br>
-[![](https://img.shields.io/badge/release%20version-1.16.1-green.svg)](https://www.bioconductor.org/packages/orthogene)
-[![](https://img.shields.io/badge/download-755/month-green.svg)](https://bioconductor.org/packages/stats/bioc/orthogene)
-[![](https://img.shields.io/badge/download-17575/total-green.svg)](https://bioconductor.org/packages/stats/bioc/orthogene)
+[![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fbioconductor.org%2Fpackages%2Frelease%2Fbioc%2Fhtml%2Forthogene.html&search=orthogene_%28%5B0-9.%5D%2B%29%5C.tar%5C.gz&replace=%241&label=release%20version&color=green)](https://bioconductor.org/packages/orthogene)
+[![](https://img.shields.io/badge/download-923/month-green.svg)](https://bioconductor.org/packages/stats/bioc/orthogene)
+[![](https://img.shields.io/badge/download-32873/total-green.svg)](https://bioconductor.org/packages/stats/bioc/orthogene)
 [![download](http://www.bioconductor.org/shields/downloads/release/orthogene.svg)](https://bioconductor.org/packages/stats/bioc/orthogene)
 [![License:
 GPL-3](https://img.shields.io/badge/license-GPL--3-blue.svg)](https://cran.r-project.org/web/licenses/GPL-3)
-<br>
-[![](https://img.shields.io/badge/devel%20version-1.17.2-black.svg)](https://github.com/neurogenomics/orthogene)
+[![](https://img.shields.io/badge/devel%20version-1.21.1-black.svg)](https://github.com/neurogenomics/orthogene)
 [![](https://img.shields.io/github/languages/code-size/neurogenomics/orthogene.svg)](https://github.com/neurogenomics/orthogene)
 [![](https://img.shields.io/github/last-commit/neurogenomics/orthogene.svg)](https://github.com/neurogenomics/orthogene/commits/main)
 <br> [![R build
 status](https://github.com/neurogenomics/orthogene/workflows/rworkflows/badge.svg)](https://github.com/neurogenomics/orthogene/actions)
 [![](https://codecov.io/gh/neurogenomics/orthogene/branch/main/graph/badge.svg)](https://app.codecov.io/gh/neurogenomics/orthogene)
 <br>
-<a href='https://app.codecov.io/gh/neurogenomics/orthogene/tree/main' target='_blank'><img src='https://codecov.io/gh/neurogenomics/orthogene/branch/main/graphs/icicle.svg' title='Codecov icicle graph' width='200' height='50' style='vertical-align: top;'></a>  
+<a href='https://app.codecov.io/gh/neurogenomics/orthogene/tree/main' target='_blank'><img src='https://codecov.io/gh/neurogenomics/orthogene/branch/main/graphs/icicle.svg' title='Codecov icicle graph' width='200' height='50' style='vertical-align: top;'></a>
+<br><b>Authors: <i>Brian Schilder</i></b>
 <h4>  
-Authors: <i>Brian Schilder</i>  
-</h4>
-<h4>  
-README updated: <i>Jan-25-2026</i>  
+README updated: <i>Dec-20-2026</i>  
 </h4>
 
 # Intro
@@ -249,7 +246,7 @@ utils::sessionInfo()
 
     ## R version 4.5.1 (2025-06-13)
     ## Platform: aarch64-apple-darwin20
-    ## Running under: macOS Tahoe 26.1
+    ## Running under: macOS Tahoe 26.5.1
     ## 
     ## Matrix products: default
     ## BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
@@ -265,53 +262,53 @@ utils::sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] orthogene_1.17.2
+    ## [1] orthogene_1.21.1
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] gtable_0.3.6              babelgene_22.9           
-    ##  [3] xfun_0.55                 ggplot2_4.0.1            
-    ##  [5] htmlwidgets_1.6.4         rstatix_0.7.3            
-    ##  [7] lattice_0.22-7            vctrs_0.7.0              
-    ##  [9] tools_4.5.1               generics_0.1.4           
-    ## [11] yulab.utils_0.2.3         parallel_4.5.1           
-    ## [13] tibble_3.3.1              pkgconfig_2.0.3          
-    ## [15] Matrix_1.7-4              ggplotify_0.1.3          
-    ## [17] data.table_1.18.0         homologene_1.4.68.19.3.27
-    ## [19] RColorBrewer_1.1-3        S7_0.2.1                 
-    ## [21] desc_1.4.3                lifecycle_1.0.5          
-    ## [23] compiler_4.5.1            farver_2.1.2             
-    ## [25] treeio_1.34.0             dlstats_0.1.7            
-    ## [27] carData_3.0-5             ggtree_4.0.4             
-    ## [29] gprofiler2_0.2.4          fontLiberation_0.1.0     
-    ## [31] fontquiver_0.2.1          ggfun_0.2.0              
-    ## [33] htmltools_0.5.9           yaml_2.3.12              
-    ## [35] lazyeval_0.2.2            plotly_4.11.0            
-    ## [37] Formula_1.2-5             pillar_1.11.1            
-    ## [39] car_3.1-3                 ggpubr_0.6.2             
-    ## [41] tidyr_1.3.2               abind_1.4-8              
-    ## [43] fontBitstreamVera_0.1.1   nlme_3.1-168             
-    ## [45] tidyselect_1.2.1          aplot_0.2.9              
-    ## [47] digest_0.6.39             dplyr_1.1.4              
-    ## [49] purrr_1.2.1               rprojroot_2.1.1          
-    ## [51] fastmap_1.2.0             grid_4.5.1               
-    ## [53] here_1.0.2                cli_3.6.5                
-    ## [55] magrittr_2.0.4            patchwork_1.3.2          
-    ## [57] dichromat_2.0-0.1         broom_1.0.11             
-    ## [59] ape_5.8-1                 withr_3.0.2              
-    ## [61] gdtools_0.4.4             scales_1.4.0             
-    ## [63] backports_1.5.0           rappdirs_0.3.4           
-    ## [65] httr_1.4.7                rmarkdown_2.30           
-    ## [67] rvcheck_0.2.1             otel_0.2.0               
-    ## [69] ggsignif_0.6.4            evaluate_1.0.5           
-    ## [71] knitr_1.51                rworkflows_1.0.8         
-    ## [73] viridisLite_0.4.2         gridGraphics_0.5-1       
-    ## [75] rlang_1.1.7               ggiraph_0.9.2            
-    ## [77] Rcpp_1.1.1                glue_1.8.0               
-    ## [79] tidytree_0.4.6            BiocManager_1.30.27      
-    ## [81] renv_1.1.6                rstudioapi_0.18.0        
-    ## [83] jsonlite_2.0.0            R6_2.6.1                 
-    ## [85] badger_0.2.5              systemfonts_1.3.1        
-    ## [87] fs_1.6.6
+    ##  [1] ggiraph_0.9.6             tidyselect_1.2.1         
+    ##  [3] viridisLite_0.4.3         dplyr_1.2.0              
+    ##  [5] farver_2.1.2              S7_0.2.1                 
+    ##  [7] fastmap_1.2.0             lazyeval_0.2.2           
+    ##  [9] homologene_1.4.68.19.3.27 fontquiver_0.2.1         
+    ## [11] rworkflows_1.0.14         digest_0.6.39            
+    ## [13] lifecycle_1.0.5           tidytree_0.4.7           
+    ## [15] magrittr_2.0.4            compiler_4.5.1           
+    ## [17] rlang_1.1.7               tools_4.5.1              
+    ## [19] yaml_2.3.12               data.table_1.18.2.1      
+    ## [21] knitr_1.51                ggsignif_0.6.4           
+    ## [23] htmlwidgets_1.6.4         here_1.0.2               
+    ## [25] RColorBrewer_1.1-3        aplot_0.2.9              
+    ## [27] abind_1.4-8               babelgene_22.9           
+    ## [29] withr_3.0.2               purrr_1.2.1              
+    ## [31] desc_1.4.3                grid_4.5.1               
+    ## [33] ggpubr_0.6.3              gdtools_0.5.0            
+    ## [35] ggplot2_4.0.2             scales_1.4.0             
+    ## [37] MASS_7.3-65               dichromat_2.0-0.1        
+    ## [39] cli_3.6.5                 rmarkdown_2.31           
+    ## [41] dlstats_0.1.7             treeio_1.34.0            
+    ## [43] generics_0.1.4            otel_0.2.0               
+    ## [45] ggtree_4.0.5              httr_1.4.8               
+    ## [47] gprofiler2_0.2.4          ape_5.8-1                
+    ## [49] parallel_4.5.1            ggplotify_0.1.3          
+    ## [51] BiocManager_1.30.27       yulab.utils_0.2.4        
+    ## [53] vctrs_0.7.2               Matrix_1.7-5             
+    ## [55] jsonlite_2.0.0            fontBitstreamVera_0.1.1  
+    ## [57] carData_3.0-6             car_3.1-5                
+    ## [59] gridGraphics_0.5-1        patchwork_1.3.2          
+    ## [61] rstatix_0.7.3             Formula_1.2-5            
+    ## [63] systemfonts_1.3.2         plotly_4.12.0            
+    ## [65] tidyr_1.3.2               glue_1.8.0               
+    ## [67] badger_0.2.5              gtable_0.3.6             
+    ## [69] rvcheck_0.2.1             tibble_3.3.1             
+    ## [71] pillar_1.11.1             rappdirs_0.3.4           
+    ## [73] htmltools_0.5.9           R6_2.6.1                 
+    ## [75] rprojroot_2.1.1           evaluate_1.0.5           
+    ## [77] lattice_0.22-9            backports_1.5.0          
+    ## [79] broom_1.0.12              renv_1.2.0               
+    ## [81] ggfun_0.2.0               fontLiberation_0.1.0     
+    ## [83] Rcpp_1.1.1                nlme_3.1-169             
+    ## [85] xfun_0.57                 fs_2.0.1                 
+    ## [87] pkgconfig_2.0.3
 
 </details>
 
