@@ -1,6 +1,6 @@
 ---
 title: "`orthogene`: gene mapping made easy"  
-author: "`r sub('<br>', '<br>\n[![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fbioconductor.org%2Fpackages%2Frelease%2Fbioc%2Fhtml%2Forthogene.html&search=orthogene_%28%5B0-9.%5D%2B%29%5C.tar%5C.gz&replace=%241&label=release%20version&color=green)](https://bioconductor.org/packages/orthogene)', rworkflows::use_badges(branch='main', add_bioc_download_month = TRUE, add_bioc_download_rank = TRUE, add_bioc_download_total = TRUE), fixed = TRUE)`" 
+author: "`r sub('<br>', '<br> [![](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fbioconductor.org%2Fpackages%2Frelease%2Fbioc%2Fhtml%2Forthogene.html&search=orthogene_%28%5B0-9.%5D%2B%29%5C.tar%5C.gz&replace=%241&label=release%20version&color=green)](https://bioconductor.org/packages/orthogene)', rworkflows::use_badges(branch='main', add_bioc_download_month = TRUE, add_bioc_download_rank = TRUE, add_bioc_download_total = TRUE, sep = ' '), fixed = TRUE)`" 
 date: "<h4>README updated: <i>`r format( Sys.Date(), '%b-%d-%Y')`</i></h4>"
 output:
   github_document
