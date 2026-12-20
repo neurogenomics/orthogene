@@ -96,7 +96,8 @@ test_that("convert_orthologs works", {
         method = method
     )
     testthat::expect_equal(methods::is(gene_df_converted, "data.frame"), TRUE)
-    testthat::expect_equal(has_gene_cols(gene_df_converted), 2)
+    ## input_gene_standard was already in gene_df_std, so it is kept
+    testthat::expect_equal(has_gene_cols(gene_df_converted), 3)
 
     #### Test returning as dict ####
     # tabular input

@@ -8,11 +8,7 @@ add_columns <- function(gene_df2,
 
     #### Add ortholog_gene col ####
     messager("Adding input_gene col to gene_df.", v = verbose)
-    if(is.list(gene_df2)){
-        gene_df2 <- data.frame(input_gene=input_dict[genes2])
-    } else {
-        gene_df2$input_gene <- input_dict[genes2]
-    } 
+    gene_df2$input_gene <- input_dict[genes2]
     #### Add input_gene_standard col ####
     if (as.logical(standardise_genes) && 
         ("input_gene_standard" %in% colnames(gene_map))) {

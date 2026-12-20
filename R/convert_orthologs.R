@@ -231,6 +231,7 @@ convert_orthologs <- function(gene_df,
     non121_strategy <- check_rownames_args_out$non121_strategy
     as_sparse <- check_rownames_args_out$as_sparse 
     #### Standardise input data ####
+    is_gene_list <- is.null(dim(gene_df))
     check_gene_df_type_out <- check_gene_df_type(
         gene_df = gene_df,
         gene_input = gene_input,
@@ -309,6 +310,13 @@ convert_orthologs <- function(gene_df,
         verbose = verbose
     ) 
     
+    #### Drop the index that check_gene_df_type() adds to gene lists ####
+    if (is_gene_list &&
+        is.data.frame(gene_dat) &&
+        tolower(gene_output[1]) %in% gene_output_opts(columns_opts = TRUE)) {
+        gene_dat$index <- NULL
+    }
+
     time2 <- as.numeric(difftime(Sys.time(), start2, units = "secs"))
     ## Don't overwrite a "time" column supplied by the user.
     if(is.data.frame(gene_dat) &&
