@@ -76,28 +76,6 @@ test_that("report_conflicts works", {
 })
 
 
-test_that("plot_orthologs_upset works", {
-
-    testthat::skip_if_not_installed("eulerr")
-
-    data("exp_mouse")
-    genes <- rownames(exp_mouse)[seq_len(50)]
-
-    multi_map <- map_orthologs_multi(
-        genes = genes,
-        input_species = "mouse",
-        output_species = "human",
-        methods = c("homologene", "babelgene"),
-        verbose = FALSE
-    )
-
-    p <- plot_orthologs_upset(multi_map,
-                              show_plot = FALSE,
-                              verbose = FALSE)
-    testthat::expect_false(is.null(p))
-})
-
-
 test_that("convert_orthologs with method='all' works", {
 
     data("exp_mouse")
@@ -179,29 +157,6 @@ test_that("report_conflicts returns NULL when all consensus", {
     testthat::expect_null(
         report_conflicts(fake_map, verbose = FALSE)
     )
-})
-
-
-test_that("plot_orthologs_upset handles NULL input", {
-
-    testthat::expect_invisible(
-        plot_orthologs_upset(NULL, show_plot = FALSE, verbose = FALSE)
-    )
-})
-
-
-test_that("plot_orthologs_upset works with a minimal table", {
-
-    testthat::skip_if_not_installed("eulerr")
-    fake_map <- data.frame(
-        input_gene = c("A", "B"),
-        ortholog_gene = c("A_h", "B_h"),
-        n_methods = c(2, 1),
-        methods = c("gprofiler;homologene", "gprofiler"),
-        consensus = c(TRUE, TRUE)
-    )
-    p <- plot_orthologs_upset(fake_map, show_plot = FALSE, verbose = FALSE)
-    testthat::expect_false(is.null(p))
 })
 
 

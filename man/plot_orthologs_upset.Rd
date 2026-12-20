@@ -4,39 +4,28 @@
 \alias{plot_orthologs_upset}
 \title{Plot ortholog method overlap}
 \usage{
-plot_orthologs_upset(
-  multi_map,
-  show_plot = TRUE,
-  fill_alpha = 0.35,
-  verbose = TRUE,
-  ...
-)
+plot_orthologs_upset(multi_map, show_plot = TRUE, verbose = TRUE)
 }
 \arguments{
 \item{multi_map}{Output of \link[orthogene]{map_orthologs_multi}.}
 
 \item{show_plot}{Print the plot.}
 
-\item{fill_alpha}{Transparency of circle fills (0--1).}
-
 \item{verbose}{Print messages.}
-
-\item{...}{Additional arguments passed to
-\link[eulerr]{plot.euler}.}
 }
 \value{
-An Euler plot object (invisibly).
+A \code{patchwork} object.
+  \code{NULL} if fewer than two methods returned results.
 }
 \description{
-Visualise the overlap of ortholog assignments across different
-mapping methods using an area-proportional Euler diagram.
+Show how many ortholog assignments are shared between mapping methods,
+using an UpSet plot.
 }
 \details{
-Circle areas are scaled to the number of mappings produced by
-each method. Overlap regions use transparent fills that naturally
-blend the method colours.
-
-Requires the \pkg{eulerr} package (listed in \code{Suggests}).
+Each bar is the number of mappings (pairs of an input gene and an ortholog)
+found by one combination of methods and by no other method.
+The dots below the bar show which methods these are.
+The total number of mappings of each method is given next to its name.
 }
 \examples{
 data("exp_mouse")
@@ -45,7 +34,5 @@ multi_map <- map_orthologs_multi(
     input_species = "mouse",
     output_species = "human"
 )
-if (requireNamespace("eulerr", quietly = TRUE)) {
-    plot_orthologs_upset(multi_map)
-}
+upset <- plot_orthologs_upset(multi_map)
 }

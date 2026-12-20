@@ -29,7 +29,7 @@ data sources and algorithms, so occasional discrepancies are expected.
    [inParanoid](https://inparanoid.sbc.su.se),
    [eggNOG](http://eggnog6.embl.de),
    [OrthoDB](https://www.orthodb.org)) for further inspection.
-3. **Visualise method overlap** with an Euler diagram.
+3. **Visualise method overlap** with an UpSet plot.
 
 
 # Setup
@@ -142,13 +142,11 @@ matching backend is likely more reliable for that gene.
 # Visualise method overlap
 
 [`plot_orthologs_upset()`](https://neurogenomics.github.io/orthogene/reference/plot_orthologs_upset.html)
-creates an area-proportional Euler diagram showing how ortholog assignments
-overlap across methods. This requires the
-[`eulerr`](https://cran.r-project.org/package=eulerr) package.
-Circle areas are proportional to the number of mappings per method:
+draws an UpSet plot of the ortholog assignments. Each bar is the number of
+mappings found by one combination of methods, which are shown by the dots below:
 
-```{r venn, eval=requireNamespace("eulerr", quietly=TRUE), fig.width=7, fig.height=5}
-orthogene::plot_orthologs_upset(multi_map)
+```{r upset, fig.width=7, fig.height=5}
+upset <- orthogene::plot_orthologs_upset(multi_map)
 ```
 
 
