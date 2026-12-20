@@ -61,7 +61,6 @@ Suggests:
     rphylopic (>= 1.0.0),
     TreeTools,
     ggimage,
-    eulerr,
     OmaDB
 RoxygenNote: 7.3.3
 Encoding: UTF-8
