@@ -30,25 +30,25 @@ drop_non121 <- function(gene_map,
     non121_strategy <- non121_strategy_opts(non121_strategy)
     agg_opts <- check_agg_opts()
 
-    #### Drop input species non-1:1 orths ####
-    if ((non121_strategy %in% c("dis", "dbs")) &&
-        (length(dup_input_genes) > 0)) {
+    #### Drop input genes that have several orthologs (1:many) ####
+    drop <- gene_map$input_gene %in% dup_input_genes
+    if ((non121_strategy %in% c("dis", "dbs")) && any(drop)) {
         messager("Dropping",
-            formatC(length(dup_input_genes), big.mark = ","),
-            "genes that have multiple input_gene per ortholog_gene (many:1).",
-            v = verbose
-        )
-        gene_map <- gene_map[!gene_map$input_gene %in% dup_input_genes, ]
-    }
-    #### Drop output species non-1:1 orths ####
-    if ((non121_strategy %in% c("dos", "dbs", agg_opts)) &&
-        (length(dup_ortholog_genes) > 0)) {
-        messager("Dropping",
-            formatC(length(dup_ortholog_genes), big.mark = ","),
+            formatC(length(unique(gene_map$input_gene[drop])), big.mark = ","),
             "genes that have multiple ortholog_gene per input_gene (1:many).",
             v = verbose
         )
-        gene_map <- gene_map[!gene_map$ortholog_gene %in% dup_ortholog_genes, ]
+        gene_map <- gene_map[!drop, ]
+    }
+    #### Drop input genes that share an ortholog (many:1) ####
+    drop <- gene_map$ortholog_gene %in% dup_ortholog_genes
+    if ((non121_strategy %in% c("dos", "dbs", agg_opts)) && any(drop)) {
+        messager("Dropping",
+            formatC(length(unique(gene_map$input_gene[drop])), big.mark = ","),
+            "genes that have multiple input_gene per ortholog_gene (many:1).",
+            v = verbose
+        )
+        gene_map <- gene_map[!drop, ]
     }
     return(gene_map)
 }

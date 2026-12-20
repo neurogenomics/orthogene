@@ -1,3 +1,11 @@
+# orthogene 1.21.2
+
+## Bug fixes
+
+* The messages about dropped genes had their labels swapped: 1:many genes were
+    reported as many:1, and the reverse. They also counted repeated rows instead
+    of genes. Which genes are dropped has not changed.
+
 # orthogene 1.21.1
 
 ## New features
