@@ -310,7 +310,12 @@ convert_orthologs <- function(gene_df,
     ) 
     
     time2 <- as.numeric(difftime(Sys.time(), start2, units = "secs"))
-    if(is.data.frame(gene_dat)) gene_dat$time <- time2
+    ## Don't overwrite a "time" column supplied by the user.
+    if(is.data.frame(gene_dat) &&
+       nrow(gene_dat) > 0 &&
+       !"time" %in% colnames(gene_df)) {
+        gene_dat$time <- time2
+    }
     
     #### Return ####
     return(gene_dat)
