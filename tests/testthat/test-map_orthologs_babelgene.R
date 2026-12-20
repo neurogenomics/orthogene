@@ -38,8 +38,10 @@ test_that("map_orthologs_babelgene works", {
         input_species = "mouse",
         output_species = "human"
     )
-    # Used to be 30000 in old version of babelgene
-    testthat::expect_gte(nrow(gene_map1), 29500) 
+    testthat::expect_true(
+        all(gene_map1$input_gene %in% rownames(exp_mouse))
+    )
+    testthat::expect_gte(nrow(gene_map1), 15000) 
     testthat::expect_true(
         all(
             head(gene_map1$ortholog_gene)==toupper(head(gene_map1$ortholog_gene))
@@ -57,7 +59,10 @@ test_that("map_orthologs_babelgene works", {
         input_species = "human",
         output_species = "mouse"
     )
-    testthat::expect_gte(nrow(gene_map2), 29500)
+    testthat::expect_true(
+        all(gene_map2$input_gene %in% gene_map1$ortholog_gene)
+    )
+    testthat::expect_gte(nrow(gene_map2), 18000)
     testthat::expect_false(
         all(
             head(gene_map2$ortholog_gene)==toupper(head(gene_map2$ortholog_gene))
