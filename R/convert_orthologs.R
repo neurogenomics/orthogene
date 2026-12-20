@@ -106,6 +106,17 @@
 #'  \item{\code{"babelgene"}}{Faster but fewer species and genes.
 #'  Also gives consensus scores for each gene mapping based on a
 #'  several different data sources.}
+#'  \item{\code{"all"}}{(\link[orthogene]{convert_orthologs} only)
+#'  Queries all three methods with \link[orthogene]{map_orthologs_multi} and
+#'  keeps the homolog supported by the most methods for each input gene.
+#'  As only one homolog is kept per input gene, genes with several homologs
+#'  in the output species are not dropped, whichever \code{non121_strategy}
+#'  is used. The table of all candidate homologs, and the methods that support
+#'  them, is attached to the result as the attribute
+#'  \code{"ortholog_consensus"}. Use \link[orthogene]{report_conflicts}
+#'  to list the genes with more than one candidate.
+#'  Can't be combined with \code{non121_strategy="keep_popular"}, which always
+#'  uses \code{"gprofiler"}.}
 #' }
 #' 
 #' @param as_sparse Convert \code{gene_df} to a sparse matrix.
@@ -238,6 +249,8 @@ convert_orthologs <- function(gene_df,
     )
     gene_df <- check_gene_df_type_out$gene_df
     gene_input <- check_gene_df_type_out$gene_input 
+    #### Candidate homologs (only used when method="all") ####
+    multi_map <- NULL
     #### Check if previously converted ####
     # If so, skip ahead.
     if (!is_converted(gene_df, verbose = verbose)) {
@@ -248,20 +261,38 @@ convert_orthologs <- function(gene_df,
             verbose = verbose
         )
         #### Map orthologs ####
-        gene_map <- map_orthologs(
-            genes = genes,
-            input_species = input_species,
-            output_species = output_species,
-            standardise_genes = standardise_genes,
-            method = method,
-            mthreshold = mthreshold,
-            #### Used only gene_map supplied ####
-            gene_map = gene_map,
-            input_col = input_col,
-            output_col = output_col,
-            verbose = verbose,
-            ...
-        )
+        if (is.null(gene_map) && tolower(method[1]) == "all") {
+            multi_map <- map_orthologs_multi(
+                genes = genes,
+                input_species = input_species,
+                output_species = output_species,
+                standardise_genes = standardise_genes,
+                mthreshold = mthreshold,
+                verbose = verbose,
+                ...
+            )
+            ## Keep the homolog supported by the most methods.
+            ## Rows are already sorted by the number of methods.
+            gene_map <- multi_map[
+                !duplicated(multi_map$input_gene),
+                c("input_gene", "ortholog_gene")
+            ]
+        } else {
+            gene_map <- map_orthologs(
+                genes = genes,
+                input_species = input_species,
+                output_species = output_species,
+                standardise_genes = standardise_genes,
+                method = method,
+                mthreshold = mthreshold,
+                #### Used only gene_map supplied ####
+                gene_map = gene_map,
+                input_col = input_col,
+                output_col = output_col,
+                verbose = verbose,
+                ...
+            )
+        }
         #### Return original data is already converted ####
         if(is.null(gene_map)) {
             messager("Input is already the same species. Returning input.",
@@ -313,5 +344,8 @@ convert_orthologs <- function(gene_df,
     if(is.data.frame(gene_dat)) gene_dat$time <- time2
     
     #### Return ####
+    if (!is.null(multi_map)) {
+        attr(gene_dat, "ortholog_consensus") <- multi_map
+    }
     return(gene_dat)
 }

@@ -36,6 +36,17 @@ API}.}
  \item{\code{"babelgene"}}{Faster but fewer species and genes.
  Also gives consensus scores for each gene mapping based on a
  several different data sources.}
+ \item{\code{"all"}}{(\link[orthogene]{convert_orthologs} only)
+ Queries all three methods with \link[orthogene]{map_orthologs_multi} and
+ keeps the homolog supported by the most methods for each input gene.
+ As only one homolog is kept per input gene, genes with several homologs
+ in the output species are not dropped, whichever \code{non121_strategy}
+ is used. The table of all candidate homologs, and the methods that support
+ them, is attached to the result as the attribute
+ \code{"ortholog_consensus"}. Use \link[orthogene]{report_conflicts}
+ to list the genes with more than one candidate.
+ Can't be combined with \code{non121_strategy="keep_popular"}, which always
+ uses \code{"gprofiler"}.}
 }}
 
 \item{remove_subspecies}{Only keep the first two taxonomic levels:

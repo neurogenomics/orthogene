@@ -1,0 +1,165 @@
+---
+title: "Multi-method ortholog consensus"
+author: "<h4>Author: <i>Brian M. Schilder</i></h4>"
+date: "<h4>Most recent update: <i>`r format( Sys.Date(), '%b-%d-%Y')`</i></h4>"
+output:
+  BiocStyle::html_document:
+vignette: >
+    %\VignetteIndexEntry{multi_method}
+    %\usepackage[utf8]{inputenc}
+    %\VignetteEngine{knitr::rmarkdown}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction
+
+Different ortholog mapping backends can sometimes disagree on which gene
+in the output species is the true ortholog of an input gene. For example,
+`gprofiler`, `homologene`, and `babelgene` each rely on distinct underlying
+data sources and algorithms, so occasional discrepancies are expected.
+
+`orthogene` now provides tools to:
+
+1. **Query all backends at once** and see which methods support each mapping.
+2. **Flag conflicting assignments** with links to specialised orthology
+   databases ([OMA](https://omabrowser.org),
+   [inParanoid](https://inparanoid.sbc.su.se),
+   [eggNOG](http://eggnog6.embl.de),
+   [OrthoDB](https://www.orthodb.org)) for further inspection.
+3. **Visualise method overlap** with an Euler diagram.
+
+
+# Setup
+
+```{r lib}
+library(orthogene)
+
+data("exp_mouse")
+genes <- rownames(exp_mouse)
+```
+
+
+# Compare orthologs across methods
+
+[`map_orthologs_multi()`](https://neurogenomics.github.io/orthogene/reference/map_orthologs_multi.html)
+queries every method you specify and merges the results into a single table.
+Each row is a unique *(input_gene, ortholog_gene)* pair annotated with:
+
+- **`n_methods`**: how many methods produced this mapping
+- **`methods`**: semicolon-separated list of supporting methods
+- **`consensus`**: `TRUE` when all methods that returned a hit for that
+  input gene agree on the same single ortholog
+
+```{r map_orthologs_multi}
+multi_map <- orthogene::map_orthologs_multi(
+    genes = genes[seq_len(100)],
+    input_species = "mouse",
+    output_species = "human",
+    methods = c("gprofiler", "homologene", "babelgene")
+)
+knitr::kable(head(multi_map, 10))
+```
+
+
+## Using `method = "all"` in `convert_orthologs()`
+
+You can also trigger the multi-method workflow directly from
+`convert_orthologs()` by setting `method = "all"`. The function picks
+the most-supported ortholog per gene for its standard output, and attaches
+the full multi-method table as an attribute. As one ortholog is kept per
+input gene, genes with several candidates are not dropped, so inspect the
+conflicts (see below) for genes that matter to your analysis:
+
+```{r convert_all}
+gene_df_all <- orthogene::convert_orthologs(
+    gene_df = exp_mouse[seq_len(100), ],
+    input_species = "mouse",
+    method = "all"
+)
+
+## Retrieve the full consensus table
+consensus_table <- attr(gene_df_all, "ortholog_consensus")
+knitr::kable(head(consensus_table, 10))
+```
+
+
+# Inspect conflicts
+
+[`report_conflicts()`](https://neurogenomics.github.io/orthogene/reference/report_conflicts.html)
+extracts only the genes where methods disagree.
+By default it appends search URLs for
+[OMA](https://omabrowser.org) and [OrthoDB](https://www.orthodb.org)
+so you can quickly look up each conflict in a specialised database:
+
+```{r report_conflicts}
+conflicts <- orthogene::report_conflicts(multi_map)
+if (!is.null(conflicts)) {
+    knitr::kable(head(conflicts))
+} else {
+    message("No conflicting assignments found for these genes.")
+}
+```
+
+## Validate conflicts with OMA
+
+Rather than manually looking up each conflicting gene,
+[`query_oma()`](https://neurogenomics.github.io/orthogene/reference/query_oma.html)
+lets you programmatically query the
+[OMA](https://omabrowser.org) (Orthologous MAtrix) database
+to retrieve its ortholog assignments and relationship types
+(1:1, 1:many, many:1, many:many).
+This requires the
+[`OmaDB`](https://bioconductor.org/packages/OmaDB) Bioconductor package:
+
+```{r query_oma, eval=requireNamespace("OmaDB", quietly=TRUE)}
+## Pick a few conflicting genes to validate
+if (!is.null(conflicts)) {
+    conflict_genes <- head(unique(conflicts$input_gene), 5)
+    oma_res <- orthogene::query_oma(
+        genes = conflict_genes,
+        input_species = "mouse",
+        output_species = "human"
+    )
+    if (!is.null(oma_res)) {
+        knitr::kable(oma_res)
+    }
+}
+```
+
+The `rel_type` column from OMA can help adjudicate which backend
+assignment is most likely correct. For example, if OMA reports a
+`1:1` relationship that matches one backend but not another, the
+matching backend is likely more reliable for that gene.
+
+> **Tip**: For genes where all sources disagree, it may be worthwhile
+> to consult additional orthology databases
+> (inParanoid, eggNOG, OrthoDB) for a more detailed inspection.
+
+
+# Visualise method overlap
+
+[`plot_orthologs_upset()`](https://neurogenomics.github.io/orthogene/reference/plot_orthologs_upset.html)
+creates an area-proportional Euler diagram showing how ortholog assignments
+overlap across methods. This requires the
+[`eulerr`](https://cran.r-project.org/package=eulerr) package.
+Circle areas are proportional to the number of mappings per method:
+
+```{r venn, eval=requireNamespace("eulerr", quietly=TRUE), fig.width=7, fig.height=5}
+orthogene::plot_orthologs_upset(multi_map)
+```
+
+
+# Session Info
+
+<details>
+
+```{r session_info}
+utils::sessionInfo()
+```
+
+</details>
+
+<br>
