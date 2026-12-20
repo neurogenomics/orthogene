@@ -3,6 +3,7 @@
 <url><loc>/articles/docker.html</loc></url>
 <url><loc>/articles/index.html</loc></url>
 <url><loc>/articles/infer_species.html</loc></url>
+<url><loc>/articles/multi_method.html</loc></url>
 <url><loc>/articles/orthogene.html</loc></url>
 <url><loc>/authors.html</loc></url>
 <url><loc>/index.html</loc></url>
@@ -42,16 +43,21 @@
 <url><loc>/reference/map_orthologs_custom.html</loc></url>
 <url><loc>/reference/map_orthologs_gprofiler.html</loc></url>
 <url><loc>/reference/map_orthologs_homologene.html</loc></url>
+<url><loc>/reference/map_orthologs_multi.html</loc></url>
 <url><loc>/reference/map_species.html</loc></url>
 <url><loc>/reference/message_parallel.html</loc></url>
 <url><loc>/reference/orthogene-package.html</loc></url>
 <url><loc>/reference/plot_benchmark_bar.html</loc></url>
 <url><loc>/reference/plot_benchmark_scatter.html</loc></url>
+<url><loc>/reference/plot_orthologs_upset.html</loc></url>
 <url><loc>/reference/plot_orthotree.html</loc></url>
 <url><loc>/reference/prepare_tree.html</loc></url>
+<url><loc>/reference/query_oma.html</loc></url>
 <url><loc>/reference/remove_image_bg.html</loc></url>
+<url><loc>/reference/report_conflicts.html</loc></url>
 <url><loc>/reference/report_orthologs.html</loc></url>
 <url><loc>/reference/run_benchmark.html</loc></url>
+<url><loc>/reference/sort_species_matches.html</loc></url>
 <url><loc>/reference/taxa_id_dict.html</loc></url>
 </urlset>
 
