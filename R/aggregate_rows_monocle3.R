@@ -29,10 +29,50 @@ aggregate_rows_monocle3 <- function(x,
     if (fun == "count") {
         x <- x != 0
     }
-    groupings2 <- data.frame(A = as.factor(groupings))
     if (is.null(form)) {
-        form <- stats::as.formula("~0+.")
+        grp_fac <- as.factor(groupings)
+        ## Match dMcast(factor.nas = TRUE): NA entries become an explicit "NA"
+        ## level in both na.omit and na.pass paths (callers filter "NA" later).
+        if (anyNA(grp_fac)) {
+            lvls <- c(levels(grp_fac), "NA")
+            grp_int <- as.integer(grp_fac)
+            grp_int[is.na(grp_int)] <- length(lvls)
+            valid <- seq_along(grp_int)
+        } else {
+            lvls <- levels(grp_fac)
+            grp_int <- as.integer(grp_fac)
+            valid <- which(!is.na(grp_int))
+        }
+        n_grp <- length(lvls)
+        mapping_t <- Matrix::sparseMatrix(
+            i = grp_int[valid],
+            j = valid,
+            x = rep.int(1, length(valid)),
+            dims = c(n_grp, nrow(x)),
+            dimnames = list(lvls, NULL)
+        )
+        result <- mapping_t %*% x
+        if (fun == "mean") {
+            counts <- as.numeric(table(groupings)[lvls])
+            bad_rows <- which(is.na(counts) | counts == 0)
+            good_rows <- which(!is.na(counts) & counts > 0)
+            if (length(good_rows) > 0L) {
+                inv_c <- rep.int(1, n_grp)
+                inv_c[good_rows] <- 1 / counts[good_rows]
+                result <- Matrix::Diagonal(x = inv_c) %*% result
+                rownames(result) <- lvls
+            }
+            if (length(bad_rows) > 0L) {
+                result[bad_rows, ] <- NA_real_
+            }
+        }
+        attr(result, "crosswalk") <- magrittr::extract(groupings, match(
+            rownames(result),
+            grp_fac
+        ))
+        return(result)
     }
+    groupings2 <- data.frame(A = as.factor(groupings))
     form <- stats::as.formula(form)
     mapping <- dMcast(data = groupings2, 
                       formula = form, 
@@ -41,7 +81,8 @@ aggregate_rows_monocle3 <- function(x,
     ### This step throws an error when gene mappings are 1:many or many:many.
     result <- Matrix::t(mapping) %*% x
     if (fun == "mean") {
-        result <- result / as.numeric(table(groupings)[rownames(result)])
+        counts <- as.numeric(table(groupings)[rownames(result)])
+        result <- Matrix::Diagonal(x = 1 / counts) %*% result
     }
     attr(result, "crosswalk") <- magrittr::extract(groupings, match(
         rownames(result),

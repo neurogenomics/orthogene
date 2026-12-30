@@ -101,37 +101,50 @@ many2many_rows <- function(X,
                        verbose = verbose)
     } 
     #### Select the correct function ####
-    X_is_sparse <- is_sparse_matrix(X) 
-    colSums_func <- if(X_is_sparse){
-        function(x){Matrix::colSums(x, sparseResult=TRUE) }
-    } else {
-        function(x){Matrix::colSums(x) }
-    } 
-    
-    for(g in names(dup_counts)){ 
-        #### Extract all rows with that genes ####
-        rows1 <- X[rownames(X)==g,,drop=FALSE]
-        n1 <- nrow(rows1)
-        #### Convert to a new number of rows ####
-        n2 <- dup_counts[g] 
-        messager(g,": converting",n1,"row(s) -->",n2,"row(s).") 
-        ## Get the colsum of all rows with the gene
-        rows2_sum <- Matrix::Matrix(
-            colSums_func(rows1),
-            nrow = 1, 
-            ncol = ncol(rows1), 
-            sparse = X_is_sparse
-        )   
-        rownames(rows2_sum) <- g
-        ## Repeat the summed row n2 times, 
-        ## splitting the summed values evenly across n2 rows.
-        rows3 <- do.call("rbind", 
-                         lapply(seq_len(n2), 
-                                FUN=function(x){rows2_sum/n2}
-                                )
-                         ) 
-        X <- rbind(X[rownames(X)!=g,],
-                   rows3)
+    X_is_sparse <- is_sparse_matrix(X)
+    dup_names <- names(dup_counts)
+    if (length(dup_names) > 0L) {
+        rn_X <- rownames(X)
+        is_dup_row <- rn_X %in% dup_names
+        keep_idx <- which(!is_dup_row)
+        n_keep <- length(keep_idx)
+        dup_counts_int <- as.integer(dup_counts)
+        names(dup_counts_int) <- dup_names
+        n_expanded <- sum(dup_counts_int)
+        n_out <- n_keep + n_expanded
+        dup_row_idx <- which(is_dup_row)
+        dup_grp <- match(rn_X[dup_row_idx], dup_names)
+        if (verbose) {
+            dup_row_counts <- tabulate(dup_grp, nbins = length(dup_names))
+            for (k in seq_along(dup_names)) {
+                messager(dup_names[k], ": converting", dup_row_counts[k],
+                         "row(s) -->", dup_counts_int[k], "row(s).")
+            }
+        }
+        offsets <- c(0L, cumsum(dup_counts_int[-length(dup_counts_int)]))
+        ## Build a single sparse linear operator S such that S %*% X
+        ## preserves kept rows in order and appends evenly split dup rows.
+        exp_i <- unlist(lapply(seq_along(dup_row_idx), function(k) {
+            g_k <- dup_grp[k]
+            seq.int(n_keep + offsets[g_k] + 1L,
+                    length.out = dup_counts_int[g_k])
+        }), use.names = FALSE)
+        exp_j <- rep.int(dup_row_idx, dup_counts_int[dup_grp])
+        exp_x <- rep.int(1 / dup_counts_int[dup_grp], dup_counts_int[dup_grp])
+        S <- Matrix::sparseMatrix(
+            i = c(seq_len(n_keep), exp_i),
+            j = c(keep_idx, exp_j),
+            x = c(rep.int(1, n_keep), exp_x),
+            dims = c(n_out, nrow(X))
+        )
+        out_cn <- colnames(X)
+        out_rn <- c(rn_X[keep_idx], rep.int(dup_names, dup_counts_int))
+        X <- S %*% X
+        if (!X_is_sparse) {
+            X <- methods::as(X, "dgeMatrix")
+            colnames(X) <- out_cn
+        }
+        rownames(X) <- out_rn
     }
     # Matrix::colSums(rows3) == Matrix::colSums(rows1) 
     # Matrix::colSums(X) == Matrix::colSums(exp_mouse)
