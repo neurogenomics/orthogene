@@ -193,7 +193,12 @@ aggregate_mapped_genes <- function(gene_df,
             )
     }  
     if(as_integers){
-        gene_df <- to_sparse(as.matrix(floor(gene_df)))
+        if (methods::is(gene_df, "CsparseMatrix")) {
+            gene_df@x <- floor(gene_df@x)
+            gene_df <- Matrix::drop0(gene_df)
+        } else {
+            gene_df <- to_sparse(as.matrix(floor(gene_df)))
+        }
     }
     if (sort_rows) {
         gene_df <- sort_rows_func(
